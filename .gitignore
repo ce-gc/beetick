@@ -1,1 +1,3 @@
 tickets_dataset.jsonl
+.venv/
+__pycache__/

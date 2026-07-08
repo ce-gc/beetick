@@ -2,10 +2,17 @@
 
 This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
 
-## Project status
+## Commands
 
-This repository is currently empty of source code. It contains:
+This project uses [uv](https://docs.astral.sh/uv/) for Python environment and dependency management (Python >=3.14).
 
-- `tickets_dataset.jsonl` — a JSON Lines dataset of support tickets. Each line is a JSON object with `ticket_id` (int), `subject` (string), and `first_message` (string, raw email/ticket body, often in Spanish and containing HTML/email artifacts like `\r\n` line endings and quoted-printable remnants).
+- `uv sync` — install/update dependencies and the local `.venv`
+- `uv run main.py` — run the entry-point script
+- `uv add <package>` — add a dependency
+- `uv run python -c "..."` — run ad-hoc Python in the project environment
 
-There is no build system, package manifest, source directory, tests, or README yet. Update this file once the project's actual code and tooling exist.
+## Data
+
+- `tickets_dataset.jsonl` — a JSON Lines dataset of ~68k Teixo (Teimas's waste-management software) support tickets. Each line has `ticket_id` (int), `subject` (string), `first_message` (string, raw ticket/email body in Spanish/Galician, `\r\n` line endings, no HTML).
+  - ~64% of records are automated system alerts (subjects like `[Teixo] [TEIXO - DelayedJob ERROR] ...` or `DOWN | Teixo: ...`), not human-authored tickets.
+  - Contains personal data (names, emails, GDPR notices) — it is gitignored and must not be committed or pushed.
